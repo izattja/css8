@@ -79,9 +79,9 @@ figure{
   .grid{
     grid-template-columns: 1fr 1fr;
   }
-  .grid figure:nth-last-child(1) {
+  .grid figure:nth-last-child(1){
     grid-column: span 2;
-   }
+  }
 }
 
 @media screen and (min-width: 992px) {
@@ -130,9 +130,8 @@ div {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  div a {
+  a {
     pointer-events: none;
-    color: lightgray;
+    color: gray
   }
-
 }
