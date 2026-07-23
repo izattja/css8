@@ -1,0 +1,138 @@
+body {
+    background-color: #dedede;
+}
+
+h1 {
+    text-align: center;
+    font-family:Arial, sans-serif;
+    font-size: 32px;
+}
+
+a {
+    color: blue;
+    text-decoration: bold underline;
+    font-family:Arial, sans-serif;
+}
+
+p {
+   font-size: 15px;
+   font-family:Arial, sans-serif;
+}
+
+img{
+   width:100%;
+}
+
+
+p{
+   font-size: 15px;
+   font-family:Arial, sans-serif;
+   text-align:left;
+}
+
+ul{
+   font-size: 15px;
+   font-family:Arial, sans-serif;
+   text-align:left;   
+}
+
+div{
+  width: 100%;
+  margin: 5px;
+  padding: 2px;
+}
+
+figure{
+  border: 5px black solid;
+  border-radius:0%;
+  margin: 10px;
+  padding: 10px;
+  font-size: 15px;
+  font-family:Arial, sans-serif;
+  text-align:center;
+}
+
+.grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-evenly; 
+}
+
+.grid img{
+    margin:auto;
+    width: 100%;
+}
+
+@media screen and (min-width: 772px) {
+  p{
+    font-size: 20px;
+  }
+  ul{
+    font-size: 20px;
+  } 
+  figure{
+    border-radius: 20px;
+    font-size: 20px;
+  }  
+  .grid{
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid figure:nth-last-child(1) {
+    grid-column: span 2;
+   }
+}
+
+@media screen and (min-width: 992px) {
+  p{
+    font-size: 25px;
+  }
+  ul{
+    font-size: 25px;
+  }
+  figure{
+    border: none;
+    font-size: 25px;
+  }  
+  .grid figure:nth-child(3n) {
+    grid-column: 1 / span 2;
+  }
+}
+
+/* manage light and dark modes */
+:root {
+  --background-color: white;
+  --text-color: black;
+  --accent-color: blue;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #121212;
+    --text-color: lightyellow;
+    --accent-color: lightyellow;
+  }
+}
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+a {
+  color: var(--accent-color);
+}
+
+/* handle reduced motion preferences for internal <a> element */
+div {
+  height: 20%; 
+  overflow: auto; 
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  div a {
+    pointer-events: none;
+    color: lightgray;
+  }
+
+}
